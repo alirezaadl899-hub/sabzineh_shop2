@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عطاری سبزینه | فروشگاه گیاهان دارویی</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #315b3a;
+      --light-green: #e8f1e7;
+      --cream: #f8f5ed;
+      --gold: #c7963d;
+      --dark: #1f2b21;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      min-height: 75px;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .cart-button {
+      border: none;
+      background: var(--green);
+      color: white;
+      padding: 11px 17px;
+      border-radius: 12px;
+    }
+
+    .hero {
+      min-height: 530px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(30, 50, 32, 0.92), rgba(30, 50, 32, 0.35)),
+        url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+      color: white;
+    }
+
+    .hero-content {
+      width: 1200px;
+      max-width: 100%;
+      margin: auto;
+      padding: 60px 30px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(38px, 6vw, 75px);
+      max-width: 700px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      max-width: 600px;
+      line-height: 2;
+      color: #e4e9e3;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 30px;
+      background: var(--gold);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+    }
+
+    .features {
+      max-width: 1200px;
+      margin: -45px auto 50px;
+      position: relative;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .feature .icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .shop {
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 20px 100px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      color: var(--green);
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      border: 1px solid #d8ddd5;
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.3s;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .product-content {
+      padding: 20px;
+    }
+
+    .category {
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .product h3 {
+      margin: 10px 0;
+      font-size: 20px;
+    }
+
+    .product p {
+      color: #69736b;
+      line-height: 1.8;
+      font-size: 14px;
+      min-height: 50px;
+    }
+
+    .product-bottom {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .add-button {
+      border: none;
+      background: var(--green);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .add-button:hover {
+      background: var(--gold);
+    }
+
+    .cart {
+      position: fixed;
+      top: 0;
+      left: -420px;
+      width: min(400px, 100%);
+      height: 100vh;
+      background: white;
+      z-index: 1000;
+      padding: 25px;
+      transition: 0.35s;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.2);
+      overflow-y: auto;
+    }
+
+    .cart.open {
+      left: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .close-button {
+      border: none;
+      background: #eee;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .cart-item {
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .remove {
+      border: none;
+      background: none;
+      color: #b82f2f;
+    }
+
+    .cart-total {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .checkout {
+      width: 100%;
+      margin-top: 20px;
+      border: none;
+      padding: 15px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: white;
+      font-size: 16px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 50px;
+      color: #777;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      line-height: 2;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        display: none;
+      }
+
+      .features,
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        margin-top: 20px;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">عطاری <span>سبزینه</span></div>
+
+    <nav>
+      <a href="#">خانه</a>
+      <a href="#shop">فروشگاه</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+      🛒 سبد خرید (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>طبیعت، نزدیک‌تر از همیشه</h1>
+    <p>
+      مجموعه‌ای منتخب از گیاهان دارویی، دمنوش‌ها و محصولات طبیعی
+      با تمرکز بر کیفیت، اصالت و تجربه خرید ساده.
+    </p>
+
+    <a class="hero-button" href="#shop">مشاهده محصولات</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <div class="icon">🌿</div>
+    <h3>محصولات طبیعی</h3>
+    <p>انتخاب محصولات گیاهی و طبیعی با کیفیت</p>
+  </div>
+
+  <div class="feature">
+    <div class="icon">📦</div>
+    <h3>ارسال سریع</h3>
+    <p>ثبت سفارش آسان و آماده‌سازی سریع</p>
+  </div>
+
+  <div class="feature">
+    <div class="icon">✨</div>
+    <h3>کیفیت منتخب</h3>
+    <p>تمرکز بر تازگی و کیفیت محصولات</p>
+  </div>
+</section>
+
+<main class="shop" id="shop">
+  <div class="section-title">
+    <h2>محصولات سبزینه</h2>
+    <p>محصول مورد نظر خود را پیدا کنید</p>
+  </div>
+
+  <div class="filters">
+    <input
+      id="search"
+      type="search"
+      placeholder="جستجوی محصول..."
+      oninput="renderProducts()"
+    >
+
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="all">همه دسته‌ها</option>
+      <option value="herb">گیاهان دارویی</option>
+      <option value="tea">دمنوش</option>
+      <option value="spice">ادویه</option>
+    </select>
+  </div>
+
+  <div class="products" id="products"></div>
+</main>
+
+<section class="shop" id="about">
+  <div class="section-title">
+    <h2>درباره سبزینه</h2>
+    <p>
+      سبزینه یک فروشگاه نمونه برای عرضه محصولات طبیعی و گیاهی است.
+    </p>
+  </div>
+</section>
+
+<aside class="cart" id="cart">
+  <div class="cart-header">
+    <h2>سبد خرید</h2>
+    <button class="close-button" onclick="toggleCart()">×</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="cart-total">
+    مجموع:
+    <span id="totalPrice">۰</span>
+    تومان
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    ادامه ثبت سفارش
+  </button>
+</aside>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<footer>
+  <h2>عطاری سبزینه</h2>
+  <p>فروشگاه محصولات گیاهی و طبیعی</p>
+  <p>© ۱۴۰۵ تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script>
+  const products = [
+    {
+      id: 1,
+      name: "گل گاوزبان",
+      category: "herb",
+      categoryName: "گیاهان دارویی",
+      price: 185000,
+      description: "گل گاوزبان خشک‌شده با عطر طبیعی و بسته‌بندی بهداشتی.",
+      image: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 2,
+      name: "دمنوش آرامش",
+      category: "tea",
+      categoryName: "دمنوش",
+      price: 220000,
+      description: "ترکیبی معطر از گیاهان منتخب برای یک نوشیدنی گرم و دلچسب.",
+      image: "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 3,
+      name: "دارچین سیلان",
+      category: "spice",
+      categoryName: "ادویه",
+      price: 165000,
+      description: "دارچین خوش‌عطر مناسب نوشیدنی، شیرینی و آشپزی.",
+      image: "https://images.unsplash.com/photo-1587131782738-de30ea91a542?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 4,
+      name: "بابونه خشک",
+      category: "herb",
+      categoryName: "گیاهان دارویی",
+      price: 145000,
+      description: "بابونه خشک‌شده با ظاهر طبیعی و عطر ملایم.",
+      image: "https://images.unsplash.com/photo-1582793988951-9aed5509eb97?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 5,
+      name: "چای سبز",
+      category: "tea",
+      categoryName: "دمنوش",
+      price: 195000,
+      description: "چای سبز خوش‌طعم برای تهیه نوشیدنی گرم روزانه.",
+      image: "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      id: 6,
+      name: "زعفران ممتاز",
+      category: "spice",
+      categoryName: "ادویه",
+      price: 480000,
+      description: "زعفران منتخب با رنگ و عطر مناسب برای مصرف خانگی.",
+      image: "https://images.unsplash.com/photo-1603431777007-61dbbd36f959?auto=format&fit=crop&w=800&q=80"
+    }
+  ];
+
+  let cart = JSON.parse(localStorage.getItem("sabzineh-cart")) || [];
+
+  function formatPrice(price) {
+    return price.toLocaleString("fa-IR");
+  }
+
+  function renderProducts() {
+    const container = document.getElementById("products");
+    const search = document.getElementById("search").value.trim().toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+
+    const filteredProducts = products.filter(product => {
+      const matchesSearch = product.name.toLowerCase().includes(search);
+      const matchesCategory =
+        category === "all" || product.category === category;
+
+      return matchesSearch && matchesCategory;
+    });
+
+    if (!filteredProducts.length) {
+      container.innerHTML = `
+        <div class="empty">
+          محصولی پیدا نشد.
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filteredProducts.map(product => `
+      <article class="product">
+        <img src="${product.image}" alt="${product.name}">
+
+        <div class="product-content">
+          <span class="category">${product.categoryName}</span>
+
+          <h3>${product.name}</h3>
+
+          <p>${product.description}</p>
+
+          <div class="product-bottom">
+            <span class="price">
+              ${formatPrice(product.price)} تومان
+            </span>
+
+            <button
+              class="add-button"
+              onclick="addToCart(${product.id})"
+            >
+              افزودن +
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function addToCart(productId) {
+    const product = products.find(item => item.id === productId);
+    const cartItem = cart.find(item => item.id === productId);
+
+    if (cartItem) {
+      cartItem.quantity++;
+    } else {
+      cart.push({
+        ...product,
+        quantity: 1
+      });
+    }
+
+    saveCart();
+    renderCart();
+  }
+
+  function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    renderCart();
+  }
+
+  function saveCart() {
+    localStorage.setItem("sabzineh-cart", JSON.stringify(cart));
+  }
+
+  function renderCart() {
+    const container = document.getElementById("cartItems");
+    const count = cart.reduce((total, item) => total + item.quantity, 0);
+
+    const total = cart.reduce(
+      (sum, item) => sum + (item.price * item.quantity),
+      0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("totalPrice").textContent = formatPrice(total);
+
+    if (!cart.length) {
+      container.innerHTML = `
+        <div class="empty">
+          سبد خرید شما خالی است 🌿
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong>
+          <p>
+            ${item.quantity} ×
+            ${formatPrice(item.price)} تومان
+          </p>
+        </div>
+
+        <button
+          class="remove"
+          onclick="removeFromCart(${item.id})"
+        >
+          حذف
+        </button>
+      </div>
+    `).join("");
+  }
+
+  function toggleCart() {
+    document.getElementById("cart").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+  }
+
+  function checkout() {
+    if (!cart.length) {
+      alert("سبد خرید شما خالی است.");
+      return;
+    }
+
+    alert("در نسخه بعدی، صفحه ثبت سفارش و پرداخت را می‌سازیم.");
+  }
+
+  renderProducts();
+  renderCart();
+</script>
+
+</body>
+</html>
